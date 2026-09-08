@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PiraComics — downloads</title>
+    <meta
+      name="description"
+      content="Leitor de quadrinhos offline para Android. Baixe o APK da versão que quiser."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fundo: #ffffff;
+        --fundo-caixa: #f0f0f3;
+        --borda: #e2e2e6;
+        --texto: #000000;
+        --texto-fraco: #60646c;
+        --acento: #208aef;
+        --acento-texto: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #000000;
+          --fundo-caixa: #161719;
+          --borda: #2a2b2f;
+          --texto: #ffffff;
+          --texto-fraco: #b0b4ba;
+          --acento: #4aa3ff;
+          --acento-texto: #001426;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 64px;
+        background: var(--fundo);
+        color: var(--texto);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 56px 0 32px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        margin: 0;
+        color: var(--texto-fraco);
+        font-size: 1.05rem;
+      }
+
+      h2 {
+        margin: 40px 0 12px;
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--texto-fraco);
+      }
+
+      .versao {
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+        background: var(--fundo-caixa);
+      }
+
+      .versao.recente {
+        border-color: var(--acento);
+      }
+
+      .linha-titulo {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+
+      .numero {
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+
+      .etiqueta {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--acento);
+        color: var(--acento-texto);
+      }
+
+      .meta {
+        margin: 0 0 16px;
+        color: var(--texto-fraco);
+        font-size: 0.9rem;
+      }
+
+      .notas {
+        margin: 0 0 18px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .baixar {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--texto);
+        color: var(--fundo);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .baixar:hover {
+        opacity: 0.85;
+      }
+
+      details {
+        margin-top: 16px;
+        font-size: 0.85rem;
+        color: var(--texto-fraco);
+      }
+
+      summary {
+        cursor: pointer;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+        overflow-wrap: anywhere;
+      }
+
+      .aviso {
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 20px;
+        color: var(--texto-fraco);
+      }
+
+      ol {
+        padding-left: 22px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--borda);
+        color: var(--texto-fraco);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <h1>PiraComics</h1>
+        <p class="sub">
+          Leitor de quadrinhos offline para Android. Lê <code>.cbz</code>, <code>.cbr</code> e
+          <code>.pdf</code>, e abre pacotes <code>.zip</code> e <code>.rar</code> com vários
+          quadrinhos dentro. Sem anúncios, sem conta, sem internet.
+        </p>
+      </header>
+
+      <h2>Versões</h2>
+      <div id="lista">
+        <div class="aviso">Carregando as versões…</div>
+      </div>
+
+      <h2>Como instalar</h2>
+      <ol>
+        <li>Baixe o <code>.apk</code> da versão que quiser.</li>
+        <li>
+          Abra o arquivo. O Android vai pedir permissão para instalar de fonte desconhecida —
+          é o normal para um app que não vem da loja.
+        </li>
+        <li>Confirme e pronto. O app não precisa de internet para funcionar.</li>
+      </ol>
+      <p class="sub" style="font-size: 0.9rem">
+        Todas as versões são assinadas com a mesma chave, então dá para instalar por cima da
+        anterior sem perder a biblioteca. Se quiser conferir que baixou exatamente o arquivo
+        publicado, compare o SHA-256 mostrado em cada versão.
+      </p>
+
+      <footer>
+        Requer Android 7 ou mais novo. Os arquivos ficam hospedados nas
+        <a id="link-releases" href="https://github.com/tenorioabsgit/PiraComics-releases/releases"
+          >releases deste repositório</a
+        >.
+      </footer>
+    </main>
+
+    <script>
+      const REPO = 'tenorioabsgit/PiraComics-releases';
+      const lista = document.getElementById('lista');
+
+      const formatarData = (iso) =>
+        new Date(iso).toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric',
+        });
+
+      const formatarTamanho = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+      function aviso(texto) {
+        const caixa = document.createElement('div');
+        caixa.className = 'aviso';
+        caixa.textContent = texto;
+        lista.replaceChildren(caixa);
+      }
+
+      function montarVersao(release, ehRecente) {
+        const apk = (release.assets || []).find((a) => a.name.endsWith('.apk'));
+        if (!apk) return null;
+
+        const caixa = document.createElement('article');
+        caixa.className = ehRecente ? 'versao recente' : 'versao';
+
+        const titulo = document.createElement('div');
+        titulo.className = 'linha-titulo';
+
+        const numero = document.createElement('span');
+        numero.className = 'numero';
+        numero.textContent = release.name || release.tag_name;
+        titulo.append(numero);
+
+        if (ehRecente) {
+          const etiqueta = document.createElement('span');
+          etiqueta.className = 'etiqueta';
+          etiqueta.textContent = 'mais recente';
+          titulo.append(etiqueta);
+        }
+
+        const meta = document.createElement('p');
+        meta.className = 'meta';
+        meta.textContent = `${formatarData(release.published_at)} · ${formatarTamanho(apk.size)}`;
+
+        const botao = document.createElement('a');
+        botao.className = 'baixar';
+        botao.href = apk.browser_download_url;
+        botao.textContent = 'Baixar APK';
+
+        caixa.append(titulo, meta);
+
+        if (release.body && release.body.trim()) {
+          const notas = document.createElement('p');
+          notas.className = 'notas';
+          notas.textContent = release.body.trim();
+          caixa.append(notas);
+        }
+
+        caixa.append(botao);
+
+        // O `digest` vem como "sha256:abc…"; quem quiser conferir o download usa isto.
+        if (apk.digest) {
+          const detalhe = document.createElement('details');
+          const resumo = document.createElement('summary');
+          resumo.textContent = 'Conferir o arquivo (SHA-256)';
+          const valor = document.createElement('p');
+          const codigo = document.createElement('code');
+          codigo.textContent = apk.digest.replace(/^sha256:/, '');
+          valor.append(codigo);
+          detalhe.append(resumo, valor);
+          caixa.append(detalhe);
+        }
+
+        return caixa;
+      }
+
+      async function carregar() {
+        try {
+          const resposta = await fetch(`https://api.github.com/repos/${REPO}/releases`, {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+
+          if (resposta.status === 403) {
+            aviso(
+              'O GitHub limitou temporariamente as consultas deste endereço. ' +
+                'Abra a página de releases no rodapé para baixar direto.'
+            );
+            return;
+          }
+          if (!resposta.ok) {
+            aviso(`Não deu para consultar as versões (erro ${resposta.status}). Tente de novo.`);
+            return;
+          }
+
+          const releases = (await resposta.json()).filter((r) => !r.draft);
+          if (releases.length === 0) {
+            aviso('Nenhuma versão publicada ainda.');
+            return;
+          }
+
+          const caixas = releases
+            .map((release, indice) => montarVersao(release, indice === 0))
+            .filter(Boolean);
+
+          if (caixas.length === 0) {
+            aviso('As versões publicadas ainda não têm um APK anexado.');
+            return;
+          }
+
+          lista.replaceChildren(...caixas);
+        } catch {
+          aviso('Não deu para consultar as versões. Verifique sua conexão e tente de novo.');
+        }
+      }
+
+      carregar();
+    </script>
+  </body>
+</html>
