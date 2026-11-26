@@ -4,7 +4,7 @@ Leitor de quadrinhos offline para Android. Lê `.cbz`, `.cbr` e `.pdf`, e abre
 pacotes `.zip` e `.rar` com vários quadrinhos dentro. Sem anúncios, sem conta,
 sem internet.
 
-**Página de download:** https://tenorioabsgit.github.io/PiraComics-releases/
+**Página de download:** https://tenorioabsgit.github.io/piracomics-releases/
 
 Este repositório existe só para distribuir o aplicativo: guarda a página e os
 APKs de cada versão. O código-fonte não está aqui.
